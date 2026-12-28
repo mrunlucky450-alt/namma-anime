@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Namma Anime– Top Animes Tamil, Telugu &amp; Malayalam Dubbed Anime</title>
+  <style>
+    :root {
+      --bg: #0b0d17;
+      --card: #15192b;
+      --accent: #ff4757;
+      --accent-hover: #ff6b81;
+      --text: #f1f2f6;
+      --muted: #a4b0be;
+      --tamil: #eccc68;
+      --telugu: #70a1ff;
+      --malayalam: #7bed9f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1f3c 0%, #0b0d17 100%);
+      padding: 2rem 1rem;
+      text-align: center;
+      border-bottom: 1px solid #232842;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    header p {
+      color: var(--muted);
+      margin-top: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #2c3357;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.6rem 1.1rem;
+      border: 1px solid #2c3357;
+      background: var(--card);
+      color: var(--text);
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .stats {
+      max-width: 1200px;
+      margin: 0 auto 1rem;
+      padding: 0 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .grid {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #232842;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .poster {
+      position: relative;
+      height: 150px;
+      background: linear-gradient(45deg, #242b4f, #111526);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      color: rgba(255, 255, 255, 0.15);
+    }
+
+    .rank-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .rating-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.75);
+      color: #f1c40f;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .card-genre {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .langs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .lang-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+      color: #0b0d17;
+    }
+
+    .lang-Tamil { background: var(--tamil); }
+    .lang-Telugu { background: var(--telugu); }
+    .lang-Malayalam { background: var(--malayalam); }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid #2c3357;
+      border-radius: 12px;
+      max-width: 480px;
+      width: 100%;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal h2 {
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    .watch-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .watch-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #232842;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Namma Anime</h1>
+    <p>Top Animes in Tamil, Telugu &amp; Malayalam Dubs</p>
+  </header>
+
+  <section class="controls">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search anime by title or genre..." />
+    </div>
+    <div class="filters" id="filterButtons">
+      <button class="filter-btn active" data-lang="All">All Languages</button>
+      <button class="filter-btn" data-lang="Tamil">Tamil</button>
+      <button class="filter-btn" data-lang="Telugu">Telugu</button>
+      <button class="filter-btn" data-lang="Malayalam">Malayalam</button>
+    </div>
+  </section>
+
+  <div class="stats" id="statsText">Showing 50 of 50 anime</div>
+
+  <main class="grid" id="animeGrid"></main>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="close-btn" id="closeModal">&times;</button>
+      <h2 id="modalTitle">Anime Title</h2>
+      <p id="modalMeta">Rank #1 • Action • ★ 9.0</p>
+      <p id="modalDesc">Description goes here.</p>
+      <div class="langs" id="modalLangs" style="margin-bottom: 1.2rem;"></div>
+      <a href="#" id="modalLink" target="_blank" class="watch-btn">Find Official Stream</a>
+    </div>
+  </div>
+
+  <footer>
+    Built with HTML, CSS &amp; JavaScript • Add your own posters and official streaming links in the script.
+  </footer>
+
+  <script>
+    // Top 50 Anime Data (Edit titles, languages, descriptions, and links anytime)
+    const animeList = [
+      { rank: 1, title: "Attack on Titan", genre: "Action, Dark Fantasy", rating: 9.1, langs: ["Tamil", "Telugu", "Malayalam"] },
+      { rank: 2, title: "Solo Leveling", genre: "Action, Fantasy", rating: 8.6, langs: ["Tamil", "Telugu", "Malayalam"] },
+      { rank: 3, title: "Demon Slayer", genre: "Action, Supernatural", rating: 8.7, langs: ["Tamil", "Telugu"] },
+      { rank: 4, title: "Jujutsu Kaisen", genre: "Action, Dark Fantasy", rating: 8.6, langs: ["Tamil", "Telugu"] },
+      { rank: 5, title: "One Piece", genre: "Adventure, Fantasy", rating: 8.9, langs: ["Tamil", "Telugu", "Malayalam"] },
+      { rank: 6, title: "Naruto Shippuden", genre: "Action, Adventure", rating: 8.7, langs: ["Tamil", "Telugu", "Malayalam"] },
+      { rank: 7, title: "Death Note", genre: "Thriller, Mystery", rating: 8.9, langs: ["Tamil", "Telugu", "Malayalam"] },
+      { rank: 8, title: "Vinland Saga", genre: "Action, Historical", rating: 8.8, langs: ["Tamil", "Telugu"] },
+      { rank: 9, title: "Black Clover", genre: "Action, Magic", rating: 8.3, langs: ["Tamil", "Telugu"] },
+      { rank: 10, title: "BLUE LOCK", genre: "Sports, Thriller", rating: 8.3, langs: ["Tamil", "Telugu"] },
+      { rank: 11, title: "Haikyu!!", genre: "Sports, Drama", rating: 8.7, langs: ["Tamil", "Telugu"] },
+      { rank: 12, title: "Dr. STONE", genre: "Sci-Fi, Adventure", rating: 8.3, langs: ["Tamil", "Telugu"] },
+      { rank: 13, title: "The Apothecary Diaries", genre: "Mystery, Historical", rating: 8.9, langs: ["Tamil", "Telugu"] },
+      { rank: 14, title: "My Dress-Up Darling", genre: "Romance, Slice of Life", rating: 8.2, langs: ["Tamil", "Telugu"] },
+      { rank: 15, title: "Chainsaw Man", genre: "Action, Horror", rating: 8.5, langs: ["Tamil", "Telugu"] },
+      { rank: 16, title: "Spy x Family", genre: "Action, Comedy", rating: 8.4, langs: ["Tamil", "Telugu", "Malayalam"] },
+      { rank: 17, title: "Hunter x Hunter", genre: "Action, Adventure", rating: 9.0, langs: ["Tamil", "Telugu"] },
+      { rank: 18, title: "Dragon Ball Z", genre: "Action, Martial Arts", rating: 8.8, langs: ["Tamil", "Telugu", "Malayalam"] },
+      { rank: 19, title: "Bleach", genre: "Action, Supernatural", rating: 8.2, langs: ["Tamil", "Telugu"] },
+      { rank: 20, title: "Tokyo Revengers", genre: "Action, Drama", rating: 7.9, langs: ["Tamil", "Telugu"] },
+      { rank: 21, title: "Kaiju No. 8", genre: "Action, Sci-Fi", rating: 8.3, langs: ["Tamil", "Telugu"] },
+      { rank: 22, title: "Frieren: Beyond Journey's End", genre: "Adventure, Fantasy", rating: 9.3, langs: ["Tamil", "Telugu"] },
+      { rank: 23, title: "Fullmetal Alchemist: Brotherhood", genre: "Action, Adventure", rating: 9.1, langs: ["Tamil", "Telugu"] },
+      { rank: 24, title: "My Hero Academia", genre: "Action, Superhero", rating: 8.2, langs: ["Tamil", "Telugu"] },
+      { rank: 25, title: "One Punch Man", genre: "Action, Comedy", rating: 8.7, langs: ["Tamil", "Telugu", "Malayalam"] },
+      { rank: 26, title: "Mob Psycho 100", genre: "Action, Supernatural", rating: 8.6, langs: ["Tamil", "Telugu"] },
+      { rank: 27, title: "Hell's Paradise", genre: "Action, Dark Fantasy", rating: 8.1, langs: ["Tamil", "Telugu"] },
+      { rank: 28, title: "Mashle: Magic and Muscles", genre: "Action, Comedy", rating: 7.7, langs: ["Tamil", "Telugu"] },
+      { rank: 29, title: "Wind Breaker", genre: "Action, School", rating: 7.8, langs: ["Tamil", "Telugu"] },
+      { rank: 30, title: "Shangri-La Frontier", genre: "Action, Gaming", rating: 8.1, langs: ["Tamil", "Telugu"] },
+      { rank: 31, title: "Tower of God", genre: "Action, Mystery", rating: 7.6, langs: ["Tamil", "Telugu"] },
+      { rank: 32, title: "Code Geass", genre: "Mecha, Thriller", rating: 8.7, langs: ["Tamil", "Telugu"] },
+      { rank: 33, title: "Steins;Gate", genre: "Sci-Fi, Thriller", rating: 9.1, langs: ["Tamil", "Malayalam"] },
+      { rank: 34, title: "Erased", genre: "Mystery, Supernatural", rating: 8.3, langs: ["Tamil", "Telugu", "Malayalam"] },
+      { rank: 35, title: "Your Name", genre: "Romance, Fantasy", rating: 8.9, langs: ["Tamil", "Telugu", "Malayalam"] },
+      { rank: 36, title: "Suzume", genre: "Adventure, Fantasy", rating: 8.3, langs: ["Tamil", "Telugu", "Malayalam"] },
+      { rank: 37, title: "Weathering With You", genre: "Romance, Fantasy", rating: 8.3, langs: ["Tamil", "Telugu"] },
+      { rank: 38, title: "A Silent Voice", genre: "Drama, Romance", rating: 8.9, langs: ["Tamil", "Malayalam"] },
+      { rank: 39, title: "Spirited Away", genre: "Fantasy, Adventure", rating: 8.8, langs: ["Tamil", "Telugu", "Malayalam"] },
+      { rank: 40, title: "Mushoku Tensei", genre: "Isekai, Fantasy", rating: 8.4, langs: ["Tamil", "Telugu"] },
+      { rank: 41, title: "That Time I Got Reincarnated as a Slime", genre: "Isekai, Action", rating: 8.1, langs: ["Tamil", "Telugu"] },
+      { rank: 42, title: "The Rising of the Shield Hero", genre: "Isekai, Fantasy", rating: 8.0, langs: ["Tamil", "Telugu"] },
+      { rank: 43, title: "Horimiya", genre: "Romance, Comedy", rating: 8.2, langs: ["Tamil", "Telugu"] },
+      { rank: 44, title: "Kaguya-sama: Love Is War", genre: "Romance, Comedy", rating: 8.6, langs: ["Tamil", "Telugu"] },
+      { rank: 45, title: "Oshi no Ko", genre: "Drama, Mystery", rating: 8.6, langs: ["Tamil", "Telugu"] },
+      { rank: 46, title: "Dan Da Dan", genre: "Action, Comedy", rating: 8.5, langs: ["Tamil", "Telugu"] },
+      { rank: 47, title: "Fairy Tail", genre: "Action, Magic", rating: 7.9, langs: ["Tamil", "Telugu"] },
+      { rank: 48, title: "Fire Force", genre: "Action, Sci-Fi", rating: 7.7, langs: ["Tamil", "Telugu"] },
+      { rank: 49, title: "Assassination Classroom", genre: "Action, Comedy", rating: 8.1, langs: ["Tamil", "Telugu"] },
+      { rank: 50, title: "Ranking of Kings", genre: "Adventure, Fantasy", rating: 8.5, langs: ["Tamil", "Telugu"] }
+    ];
+
+    const grid = document.getElementById('animeGrid');
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const statsText = document.getElementById('statsText');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const closeModal = document.getElementById('closeModal');
+
+    let currentLang = 'All';
+
+    function renderCards() {
+      const query = searchInput.value.toLowerCase().trim();
+      const filtered = animeList.filter(anime => {
+        const matchesLang = currentLang === 'All' || anime.langs.includes(currentLang);
+        const matchesQuery =
+          anime.title.toLowerCase().includes(query) ||
+          anime.genre.toLowerCase().includes(query);
+        return matchesLang && matchesQuery;
+      });
+
+      statsText.textContent = `Showing ${filtered.length} of ${animeList.length} anime`;
+
+      grid.innerHTML = filtered.map(anime => `
+        <article class="card" onclick="openModal(${anime.rank})">
+          <div class="poster">
+            #${anime.rank}
+            <span class="rank-badge">TOP ${anime.rank}</span>
+            <span class="rating-badge">★ ${anime.rating}</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title">${anime.title}</div>
+              <div class="card-genre">${anime.genre}</div>
+            </div>
+            <div class="langs">
+              ${anime.langs.map(l => `<span class="lang-tag lang-${l}">${l}</span>`).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openModal(rank) {
+      const anime = animeList.find(a => a.rank === rank);
+      if (!anime) return;
+
+      document.getElementById('modalTitle').textContent = anime.title;
+      document.getElementById('modalMeta').textContent = `Rank #${anime.rank} • ${anime.genre} • ★ ${anime.rating}`;
+      document.getElementById('modalDesc').textContent = `Available in ${anime.langs.join(', ')} dubs. Check official streaming platforms like Crunchyroll India, Netflix, or Prime Video for the latest episodes.`;
+      document.getElementById('modalLangs').innerHTML = anime.langs
+        .map(l => `<span class="lang-tag lang-${l}">${l}</span>`)
+        .join('');
+      document.getElementById('modalLink').href = `https://www.crunchyroll.com/search?q=${encodeURIComponent(anime.title)}`;
+
+      modalOverlay.classList.add('open');
+    }
+
+    closeModal.addEventListener('click', () => modalOverlay.classList.remove('open'));
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) modalOverlay.classList.remove('open');
+    });
+
+    searchInput.addEventListener('input', renderCards);
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentLang = btn.dataset.lang;
+        renderCards();
+      });
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
