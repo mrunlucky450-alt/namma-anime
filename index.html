@@ -1,11 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Namma Anime– Top Animes Tamil, Telugu &amp; Malayalam Dubbed Anime</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d17">
+  <meta name="description" content="Browse top anime available in Tamil, Telugu, and Malayalam dubs.">
+  <title>Namma Anime — Top Anime Tamil, Telugu &amp; Malayalam Dubbed Anime</title>
   <style>
     :root {
+      color-scheme: dark;
       --bg: #0b0d17;
       --card: #15192b;
       --accent: #ff4757;
@@ -21,66 +24,67 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
-      background-color: var(--bg);
+      min-height: 100vh;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
 
+    button, input { font: inherit; }
+    button:focus-visible, input:focus-visible, a:focus-visible, .card:focus-visible {
+      outline: 3px solid var(--accent-hover);
+      outline-offset: 3px;
+    }
+
     header {
-      background: linear-gradient(135deg, #1a1f3c 0%, #0b0d17 100%);
       padding: 2rem 1rem;
       text-align: center;
+      background: linear-gradient(135deg, #1a1f3c 0%, var(--bg) 100%);
       border-bottom: 1px solid #232842;
     }
 
     header h1 {
-      font-size: 2rem;
       color: var(--accent);
+      font-size: 2rem;
       letter-spacing: 1px;
     }
 
     header p {
-      color: var(--muted);
       margin-top: 0.4rem;
+      color: var(--muted);
       font-size: 0.95rem;
     }
 
     .controls {
-      max-width: 1200px;
-      margin: 1.5rem auto;
-      padding: 0 1rem;
       display: flex;
+      max-width: 1200px;
+      align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 1rem;
-      justify-content: space-between;
-      align-items: center;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
     }
 
-    .search-box {
-      flex: 1;
-      min-width: 240px;
-    }
+    .search-box { flex: 1; min-width: 240px; }
 
     .search-box input {
       width: 100%;
       padding: 0.75rem 1rem;
-      border-radius: 8px;
       border: 1px solid #2c3357;
+      border-radius: 8px;
       background: var(--card);
       color: var(--text);
       font-size: 0.95rem;
-      outline: none;
     }
 
-    .search-box input:focus {
-      border-color: var(--accent);
-    }
+    .search-box input:focus { border-color: var(--accent); }
 
-    .filters {
+    .filters, .langs {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
@@ -89,18 +93,17 @@
     .filter-btn {
       padding: 0.6rem 1.1rem;
       border: 1px solid #2c3357;
+      border-radius: 20px;
       background: var(--card);
       color: var(--text);
-      border-radius: 20px;
       cursor: pointer;
       font-size: 0.9rem;
-      transition: 0.2s;
+      transition: background 0.2s, border-color 0.2s;
     }
 
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--accent);
+    .filter-btn:hover, .filter-btn.active {
       border-color: var(--accent);
+      background: var(--accent);
       color: #fff;
     }
 
@@ -113,23 +116,23 @@
     }
 
     .grid {
-      max-width: 1200px;
-      margin: 0 auto 3rem;
-      padding: 0 1rem;
       display: grid;
+      max-width: 1200px;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 1.25rem;
+      margin: 0 auto 3rem;
+      padding: 0 1rem;
     }
 
     .card {
-      background: var(--card);
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #232842;
-      transition: transform 0.2s, border-color 0.2s;
-      cursor: pointer;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #232842;
+      border-radius: 12px;
+      background: var(--card);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
     }
 
     .card:hover {
@@ -139,189 +142,160 @@
 
     .poster {
       position: relative;
-      height: 150px;
-      background: linear-gradient(45deg, #242b4f, #111526);
       display: flex;
+      height: 150px;
       align-items: center;
       justify-content: center;
+      background: linear-gradient(45deg, #242b4f, #111526);
+      color: rgb(255 255 255 / 15%);
       font-size: 2rem;
       font-weight: bold;
-      color: rgba(255, 255, 255, 0.15);
+    }
+
+    .rank-badge, .rating-badge {
+      position: absolute;
+      top: 10px;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
     }
 
     .rank-badge {
-      position: absolute;
-      top: 10px;
       left: 10px;
       background: var(--accent);
       color: #fff;
-      font-size: 0.8rem;
       font-weight: bold;
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
     }
 
     .rating-badge {
-      position: absolute;
-      top: 10px;
       right: 10px;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgb(0 0 0 / 75%);
       color: #f1c40f;
-      font-size: 0.8rem;
-      padding: 0.25rem 0.5rem;
-      border-radius: 6px;
     }
 
     .card-body {
-      padding: 1rem;
-      flex: 1;
       display: flex;
+      flex: 1;
       flex-direction: column;
       justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem;
     }
 
-    .card-title {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-    }
-
-    .card-genre {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-    }
-
-    .langs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-
-    .lang-tag {
-      font-size: 0.7rem;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      font-weight: 600;
-      color: #0b0d17;
-    }
-
+    .card-title { margin-bottom: 0.3rem; font-size: 1rem; font-weight: 600; }
+    .card-genre { margin-bottom: 0.75rem; color: var(--muted); font-size: 0.8rem; }
+    .lang-tag { padding: 0.2rem 0.5rem; border-radius: 4px; color: #0b0d17; font-size: 0.7rem; font-weight: 600; }
     .lang-Tamil { background: var(--tamil); }
     .lang-Telugu { background: var(--telugu); }
     .lang-Malayalam { background: var(--malayalam); }
 
-    /* Modal */
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
     .modal-overlay {
       position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      z-index: 100;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 1rem;
-      z-index: 100;
+      background: rgb(0 0 0 / 80%);
+      inset: 0;
     }
 
-    .modal-overlay.open {
-      display: flex;
-    }
+    .modal-overlay.open { display: flex; }
 
     .modal {
-      background: var(--card);
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      padding: 1.5rem;
       border: 1px solid #2c3357;
       border-radius: 12px;
-      max-width: 480px;
-      width: 100%;
-      padding: 1.5rem;
-      position: relative;
+      background: var(--card);
     }
 
     .close-btn {
       position: absolute;
-      top: 12px;
-      right: 16px;
+      top: 8px;
+      right: 12px;
+      border: 0;
       background: none;
-      border: none;
       color: var(--muted);
-      font-size: 1.5rem;
       cursor: pointer;
+      font-size: 1.5rem;
     }
 
-    .modal h2 {
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-
-    .modal p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 1rem;
-    }
+    .modal h2 { margin-bottom: 0.5rem; padding-right: 1.5rem; color: var(--accent); }
+    .modal p { margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem; }
 
     .watch-btn {
       display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
       padding: 0.65rem 1.2rem;
       border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
       font-size: 0.9rem;
       font-weight: 600;
+      text-decoration: none;
     }
 
-    .watch-btn:hover {
-      background: var(--accent-hover);
-    }
+    .watch-btn:hover { background: var(--accent-hover); }
 
     footer {
-      text-align: center;
       padding: 1.5rem;
+      border-top: 1px solid #232842;
       color: var(--muted);
       font-size: 0.85rem;
-      border-top: 1px solid #232842;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
-
   <header>
     <h1>Namma Anime</h1>
-    <p>Top Animes in Tamil, Telugu &amp; Malayalam Dubs</p>
+    <p>Top Anime in Tamil, Telugu &amp; Malayalam Dubs</p>
   </header>
 
-  <section class="controls">
+  <section class="controls" aria-label="Anime search and filters">
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search anime by title or genre..." />
+      <input type="search" id="searchInput" placeholder="Search anime by title or genre..." aria-label="Search anime by title or genre">
     </div>
-    <div class="filters" id="filterButtons">
-      <button class="filter-btn active" data-lang="All">All Languages</button>
-      <button class="filter-btn" data-lang="Tamil">Tamil</button>
-      <button class="filter-btn" data-lang="Telugu">Telugu</button>
-      <button class="filter-btn" data-lang="Malayalam">Malayalam</button>
+    <div class="filters" id="filterButtons" role="group" aria-label="Filter by language">
+      <button class="filter-btn active" type="button" data-lang="All" aria-pressed="true">All Languages</button>
+      <button class="filter-btn" type="button" data-lang="Tamil" aria-pressed="false">Tamil</button>
+      <button class="filter-btn" type="button" data-lang="Telugu" aria-pressed="false">Telugu</button>
+      <button class="filter-btn" type="button" data-lang="Malayalam" aria-pressed="false">Malayalam</button>
     </div>
   </section>
 
-  <div class="stats" id="statsText">Showing 50 of 50 anime</div>
+  <div class="stats" id="statsText" aria-live="polite"></div>
+  <main class="grid" id="animeGrid" aria-label="Anime list"></main>
 
-  <main class="grid" id="animeGrid"></main>
-
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal">
-      <button class="close-btn" id="closeModal">&times;</button>
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+      <button class="close-btn" id="closeModal" type="button" aria-label="Close details">&times;</button>
       <h2 id="modalTitle">Anime Title</h2>
-      <p id="modalMeta">Rank #1 • Action • ★ 9.0</p>
-      <p id="modalDesc">Description goes here.</p>
+      <p id="modalMeta"></p>
+      <p id="modalDesc"></p>
       <div class="langs" id="modalLangs" style="margin-bottom: 1.2rem;"></div>
-      <a href="#" id="modalLink" target="_blank" class="watch-btn">Find Official Stream</a>
-    </div>
+      <a href="#" id="modalLink" target="_blank" rel="noopener noreferrer" class="watch-btn">Find Official Stream</a>
+    </section>
   </div>
 
   <footer>
-    Built with HTML, CSS &amp; JavaScript • Add your own posters and official streaming links in the script.
+    Built with HTML, CSS &amp; JavaScript &bull; Add your own posters and official streaming links in the script.
   </footer>
 
   <script>
-    // Top 50 Anime Data (Edit titles, languages, descriptions, and links anytime)
     const animeList = [
       { rank: 1, title: "Attack on Titan", genre: "Action, Dark Fantasy", rating: 9.1, langs: ["Tamil", "Telugu", "Malayalam"] },
       { rank: 2, title: "Solo Leveling", genre: "Action, Fantasy", rating: 8.6, langs: ["Tamil", "Telugu", "Malayalam"] },
@@ -375,74 +349,124 @@
       { rank: 50, title: "Ranking of Kings", genre: "Adventure, Fantasy", rating: 8.5, langs: ["Tamil", "Telugu"] }
     ];
 
-    const grid = document.getElementById('animeGrid');
-    const searchInput = document.getElementById('searchInput');
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const statsText = document.getElementById('statsText');
-    const modalOverlay = document.getElementById('modalOverlay');
-    const closeModal = document.getElementById('closeModal');
+    const grid = document.getElementById("animeGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const statsText = document.getElementById("statsText");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const closeModal = document.getElementById("closeModal");
+    let currentLang = "All";
+    let lastFocusedCard = null;
 
-    let currentLang = 'All';
+    function addLanguageTags(container, languages) {
+      container.replaceChildren(...languages.map(language => {
+        const tag = document.createElement("span");
+        tag.className = `lang-tag lang-${language}`;
+        tag.textContent = language;
+        return tag;
+      }));
+    }
 
     function renderCards() {
       const query = searchInput.value.toLowerCase().trim();
       const filtered = animeList.filter(anime => {
-        const matchesLang = currentLang === 'All' || anime.langs.includes(currentLang);
-        const matchesQuery =
-          anime.title.toLowerCase().includes(query) ||
+        const matchesLang = currentLang === "All" || anime.langs.includes(currentLang);
+        const matchesQuery = anime.title.toLowerCase().includes(query) ||
           anime.genre.toLowerCase().includes(query);
         return matchesLang && matchesQuery;
       });
 
       statsText.textContent = `Showing ${filtered.length} of ${animeList.length} anime`;
+      if (filtered.length === 0) {
+        const message = document.createElement("p");
+        message.className = "empty-state";
+        message.textContent = "No anime found. Try another title, genre, or language.";
+        grid.replaceChildren(message);
+        return;
+      }
 
-      grid.innerHTML = filtered.map(anime => `
-        <article class="card" onclick="openModal(${anime.rank})">
-          <div class="poster">
-            #${anime.rank}
-            <span class="rank-badge">TOP ${anime.rank}</span>
-            <span class="rating-badge">★ ${anime.rating}</span>
-          </div>
-          <div class="card-body">
-            <div>
-              <div class="card-title">${anime.title}</div>
-              <div class="card-genre">${anime.genre}</div>
-            </div>
-            <div class="langs">
-              ${anime.langs.map(l => `<span class="lang-tag lang-${l}">${l}</span>`).join('')}
-            </div>
-          </div>
-        </article>
-      `).join('');
+      const cards = filtered.map(anime => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `View details for ${anime.title}`);
+
+        const poster = document.createElement("div");
+        poster.className = "poster";
+        poster.append(document.createTextNode(`#${anime.rank}`));
+        const rankBadge = document.createElement("span");
+        rankBadge.className = "rank-badge";
+        rankBadge.textContent = `TOP ${anime.rank}`;
+        const ratingBadge = document.createElement("span");
+        ratingBadge.className = "rating-badge";
+        ratingBadge.textContent = `★ ${anime.rating}`;
+        poster.append(rankBadge, ratingBadge);
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+        const details = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = anime.title;
+        const genre = document.createElement("div");
+        genre.className = "card-genre";
+        genre.textContent = anime.genre;
+        details.append(title, genre);
+        const languages = document.createElement("div");
+        languages.className = "langs";
+        addLanguageTags(languages, anime.langs);
+        body.append(details, languages);
+        card.append(poster, body);
+        card.addEventListener("click", () => openModal(anime, card));
+        card.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openModal(anime, card);
+          }
+        });
+        return card;
+      });
+      grid.replaceChildren(...cards);
     }
 
-    function openModal(rank) {
-      const anime = animeList.find(a => a.rank === rank);
-      if (!anime) return;
-
-      document.getElementById('modalTitle').textContent = anime.title;
-      document.getElementById('modalMeta').textContent = `Rank #${anime.rank} • ${anime.genre} • ★ ${anime.rating}`;
-      document.getElementById('modalDesc').textContent = `Available in ${anime.langs.join(', ')} dubs. Check official streaming platforms like Crunchyroll India, Netflix, or Prime Video for the latest episodes.`;
-      document.getElementById('modalLangs').innerHTML = anime.langs
-        .map(l => `<span class="lang-tag lang-${l}">${l}</span>`)
-        .join('');
-      document.getElementById('modalLink').href = `https://www.crunchyroll.com/search?q=${encodeURIComponent(anime.title)}`;
-
-      modalOverlay.classList.add('open');
+    function openModal(anime, trigger) {
+      lastFocusedCard = trigger;
+      document.getElementById("modalTitle").textContent = anime.title;
+      document.getElementById("modalMeta").textContent =
+        `Rank #${anime.rank} • ${anime.genre} • ★ ${anime.rating}`;
+      document.getElementById("modalDesc").textContent =
+        `Available in ${anime.langs.join(", ")} dubs. Check official streaming platforms like Crunchyroll India, Netflix, or Prime Video for the latest episodes.`;
+      addLanguageTags(document.getElementById("modalLangs"), anime.langs);
+      document.getElementById("modalLink").href =
+        `https://www.crunchyroll.com/search?q=${encodeURIComponent(anime.title)}`;
+      modalOverlay.hidden = false;
+      modalOverlay.classList.add("open");
+      closeModal.focus();
     }
 
-    closeModal.addEventListener('click', () => modalOverlay.classList.remove('open'));
-    modalOverlay.addEventListener('click', (e) => {
-      if (e.target === modalOverlay) modalOverlay.classList.remove('open');
+    function hideModal() {
+      modalOverlay.classList.remove("open");
+      modalOverlay.hidden = true;
+      lastFocusedCard?.focus();
+    }
+
+    closeModal.addEventListener("click", hideModal);
+    modalOverlay.addEventListener("click", event => {
+      if (event.target === modalOverlay) hideModal();
     });
-
-    searchInput.addEventListener('input', renderCards);
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentLang = btn.dataset.lang;
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !modalOverlay.hidden) hideModal();
+    });
+    searchInput.addEventListener("input", renderCards);
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(filter => {
+          const selected = filter === button;
+          filter.classList.toggle("active", selected);
+          filter.setAttribute("aria-pressed", String(selected));
+        });
+        currentLang = button.dataset.lang;
         renderCards();
       });
     });
