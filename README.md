@@ -1,2 +1,2 @@
 # Namma-Anime
-Top anime in Tamil, Telugu, and Malayalam dubs
+Top animes in Tamil, Telugu, and Malayalam dubs
